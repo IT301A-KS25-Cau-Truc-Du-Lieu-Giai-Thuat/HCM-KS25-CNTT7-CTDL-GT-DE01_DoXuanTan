@@ -60,7 +60,7 @@ class LinkedQueue:
         self.head = self.head.next
 
         if self.is_empty():
-            self.tail = Node
+            self.tail = None
 
         self._size -= 1
         return value

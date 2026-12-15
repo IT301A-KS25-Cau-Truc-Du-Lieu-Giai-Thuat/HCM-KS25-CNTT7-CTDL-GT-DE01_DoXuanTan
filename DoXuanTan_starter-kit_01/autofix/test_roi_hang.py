@@ -1,15 +1,37 @@
-"""Mục 4.7 (Pha 2): kiểm thử phương thức roi_hang của LinkedQueue.
-Chạy trong thư mục autofix: python -m pytest -q test_roi_hang.py
-Khi viết thân hàm test, xoá dòng assert False đi kèm.
-"""
 from hang_doi import LinkedQueue
 
 
 def test_roi_o_to_cuoi_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    hang_cho = LinkedQueue()
+
+    hang_cho.enqueue("A")
+    hang_cho.enqueue("B")
+    hang_cho.enqueue("C")
+
+    # Cho ô tô cuối hàng rời hàng
+    ket_qua = hang_cho.roi_hang("C")
+
+    assert ket_qua == True
+
+    # Thêm ô tô mới
+    hang_cho.enqueue("D")
+
+    assert hang_cho.dequeue() == "A"
+    assert hang_cho.dequeue() == "B"
+    assert hang_cho.dequeue() == "D"
 
 
 def test_roi_o_to_dau_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    hang_cho = LinkedQueue()
+
+    hang_cho.enqueue("A")
+    hang_cho.enqueue("B")
+    hang_cho.enqueue("C")
+
+    # Cho ô tô đầu hàng rời hàng
+    ket_qua = hang_cho.roi_hang("A")
+
+    assert ket_qua == True
+
+    assert hang_cho.dequeue() == "B"
+    assert hang_cho.dequeue() == "C"
